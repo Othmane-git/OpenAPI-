@@ -10,8 +10,16 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="openai/gpt-oss-120b",
-    input="Write a one-sentence bedtime story about a unicorn."
+    model="openai/gpt-oss-20b",
+    reasoning={"effort": "low"},
+    input=[
+        {
+            "role": "user",
+            "content": "Say 'double bubble bath' ten times fast.",
+        },
+    ],
+    stream=True,
 )
 
-print(response.output_text)
+for event in stream:
+    print(event)
